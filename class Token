@@ -1,0 +1,42 @@
+// Swift 5
+// main.swift
+// FormelParserCml:  Formelparser CommandLine
+
+import Foundation
+
+import Foundation
+
+// Protocol CustomStringConvertible: 'var description: String {...}'.
+class Token: CustomStringConvertible {
+  
+  enum Typ { // Konstante Werte setzt der Lexer als Zahlen ein.
+    case number, oparator, bracket, constant, function, variable
+  }
+  
+  weak var parent: Token? // 'weak', damit es keine Referenz-Zyklen gibt.
+  var lhs: Token?  // lhs = 'left hand side'.
+  var rhs: Token?  // rhs = 'right hand side'.
+  
+  var number: Double  // Der Zahlenwert für den Typ '.number'.
+  var sign: Double    // '-1.0' für negatives Vorzeichen, sonst '1.0'.
+  var priority: Int
+  var type: Typ
+  var symbol: String
+  
+  var description: String {
+    let plusOrMinus: String = sign > 0 ? "" : "-"
+    switch type {
+      case .number:   return "\(number)"
+      case .oparator: return "\(symbol)<\(priority)>"
+      case .bracket:  return "\(plusOrMinus)\(symbol)<\(priority)>"
+      case .constant: return "\(symbol)"
+      case .function: return "\(plusOrMinus)\(symbol)"
+      case .variable: return "\(plusOrMinus)\(symbol)"
+    }
+  }
+  
+  init(number n: Double = 0, sign m: Double = 1, priority p: Int = 0,
+       type t: Typ = .number, symbol s: String = "") {
+    number = n; sign = m; priority = p; type = t; symbol = s
+  }
+}
